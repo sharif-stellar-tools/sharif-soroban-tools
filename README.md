@@ -111,6 +111,23 @@ Execute contract functions without hand-crafting complex XDR argument strings:
 sharif-soroban invoke --contract-id CAV...99 --wizard
 ```
 
+### 5. Build Telemetry & Contract Complexity Metrics
+
+Extract WASM size, function counts, instruction counts, memory sections, and Soroban simulation resource fees into `.soroban-metrics.json`, print a human-readable summary table, and fail CI on threshold breaches:
+
+```bash
+# Build contract and emit telemetry
+sharif-soroban build --metrics
+
+# Analyze an existing WASM artifact with live Soroban RPC fee simulation and CI thresholds
+sharif-soroban build --metrics \
+  --wasm target/wasm32-unknown-unknown/release/my_contract.wasm \
+  --rpc-url https://soroban-testnet.stellar.org \
+  --config .soroban-metrics.config.json
+```
+
+See [docs/build-telemetry-metrics.md](./docs/build-telemetry-metrics.md) for the complete metric reference, fee impact breakdown, `.soroban-metrics.json` schema, and CI threshold configuration guide.
+
 ---
 
 ## 🧪 Testing & Quality Assurance
